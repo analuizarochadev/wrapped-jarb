@@ -860,7 +860,7 @@ a.rk:hover,a.lr:hover{background:rgba(255,255,255,.035)}
 .yo.xm .burst{background:radial-gradient(closest-side,#fff,rgba(255,210,138,.95) 30%,rgba(196,176,255,.5) 60%,transparent)}.yo.xm .yt span+span{color:#ffd28a}.yo.xm .yt span+span+span{color:#c4b0ff}
 .yo.xm .rays{background:repeating-conic-gradient(from 0deg,rgba(255,210,138,.16) 0 4deg,transparent 4deg 16deg)}
 .ygc.xmas{box-shadow:inset 0 0 0 1px rgba(255,210,138,.25),0 30px 80px -40px rgba(255,210,138,.35)}
-</style>
+[data-gl]{cursor:pointer}[data-gn]:hover{text-decoration:underline;text-underline-offset:3px}</style>
 </head><body>
 
 <header class="bar">
@@ -1182,7 +1182,7 @@ const debut=id=>!!(firstK[id]&&games[id]&&games[id].t-sumFrom(id,firstK[id])<=5)
 const ini=n=>{const w=String(n).replace(/[™®©:'’.!,]/g,'').split(/[\s\-–]+/).filter(Boolean);const ni=w.findIndex((x,i)=>i>0&&/^\d{1,4}$/.test(x));const ws=(ni>0?w.slice(0,ni):w).filter(x=>!/^(the|of|a|an|de|do|da|and)$/i.test(x));return(ws.slice(0,2).map(x=>x[0]).join('')+(ni>0?w[ni]:'')).toUpperCase()||'?'};
 // capas oficiais da Steam guardadas junto com a página (covers/<appid>.jpg); jogo sem capa usa as iniciais
 const COV=new Set(['1030840','1041720','1042550','105600','1086940','1088850','1091500','1092790','1145360','1172380','1174180','12210','1222680','1225570','1237320','1237950','1238810','1238840','1238860','1245620','1259970','1325200','1328670','1371980','1426210','1462040','1501750','1517290','1593500','1649240','1665460','1693980','1808500','1817070','1817190','1888930','1895880','1903340','2050650','2054970','2073850','20900','209000','20920','211420','2183900','219990','221380','2215430','2221490','225540','2358720','238370','241930','2420110','242050','2486820','2513280','2515020','252950','2531310','2561580','2622380','264710','2651280','265300','2680010','2751000','275850','2807960','283640','286690','287390','292030','304240','307690','312610','3240220','3321460','35130','356190','365590','367500','367520','378540','379430','379720','387290','394510','413150','447040','460790','462780','485510','489830','502500','504230','524220','552520','553420','553850','570940','582010','582160','588650','601150','617290','620','632470','637650','640820','646570','683320','730','731490','750920','752590','753640','812140','814380','870780','8870','892970','894020','921570','979690','987840','990080','993090','996580','397540']);
-const cover=(id,c='')=>`<span class="cv ${c}${COV.has(id)?' im':''}" style="--c:${segCol(id)}" aria-hidden="true"><b>${esc(ini(name(id)))}</b>${COV.has(id)?`<img src="covers/${esc(id)}.jpg" alt="" loading="lazy" onerror="this.remove()">`:''}</span>`;
+const cover=(id,c='')=>`<span class="cv ${c}${COV.has(id)?' im':''}" data-g="${esc(id)}" style="--c:${segCol(id)}" aria-hidden="true"><b>${esc(ini(name(id)))}</b>${COV.has(id)?`<img src="covers/${esc(id)}.jpg" alt="" loading="lazy" onerror="this.remove()">`:''}</span>`;
 
 // períodos
 const months=[];for(let d=new Date(since.getFullYear(),since.getMonth(),1);d<=last;d=new Date(d.getFullYear(),d.getMonth()+1,1))months.push([d.getFullYear(),d.getMonth()]);
@@ -1802,7 +1802,7 @@ function renderGame(id){
   document.title=`${g.n} · Gaming Insights`;
   const tb=tbOf(id);$('g-tb').hidden=!tb;
   if(tb){const L=[['h','História','só a história principal'],['n','Extras','história com missões extras, o jeito mais comum'],['c','Tudo','100%, com colecionáveis e conquistas']].filter(([k])=>tb[k]),mx=Math.max(g.t,...L.map(([k])=>tb[k])),M=tbMain(tb),pc=g.t/M;
-    $('g-th').textContent=g.t>=M?`Ele já jogou mais que o tempo normal para zerar (${fH(M)})`:g.t?`Ele já jogou ${pct(g.t,M)}% do tempo normal para zerar`:`Tempo normal para zerar: ${fH(M)}`;
+    $('g-th').textContent=g.t>=M?`Você já jogou mais que o tempo normal para zerar (${fH(M)})`:g.t?`Você já jogou ${pct(g.t,M)}% do tempo normal para zerar`:`Tempo normal para zerar: ${fH(M)}`;
     $('g-ti').innerHTML=`<div class="cmpr">${L.map(([k,l,dsc])=>`<div class="row" data-t="${tip(`<b>${l} · ${fH(tb[k])}</b>${dsc}`)}"><span class="lab">${l}</span><span class="bar2"><i style="width:${tb[k]/mx*100}%;background:var(--s0)"></i></span><span class="val">${fH(tb[k])}</span></div>`).join('')}<div class="row"><span class="lab" style="color:var(--ink);font-weight:600">Ele, na Steam</span><span class="bar2"><i style="width:${g.t/mx*100}%;background:linear-gradient(90deg,var(--vio),var(--cy))"></i></span><span class="val">${fH(g.t)}</span></div></div>`+(g.t<M&&g.t>0?`<p class="sub2">Faltam cerca de ${fH(M-g.t)} para chegar ao tempo normal.</p>`:'');
     $('g-tc').innerHTML=`Tempo jogado não quer dizer jogo zerado: a Steam só informa as horas. Estimativas de ${pl(tb.k,'jogador','jogadores')} no <a href="https://www.igdb.com" target="_blank" rel="noopener" style="color:var(--cy)">IGDB</a>.`;
   }
@@ -1871,6 +1871,21 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if(!$('wr').hidden)return;if(e.altKey||e.ctrlKey||e.metaKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key=='ArrowLeft')go(-1);else if(e.key=='ArrowRight')go(1)});
 addEventListener('hashchange',()=>{render();if(R.v=='jogo'||R.v=='zerar')scrollTo(0,0)});
+
+// ---------- clicar em qualquer jogo abre a página dele ----------
+(()=>{let NM=null,pend=0;
+const nmap=()=>{if(NM)return NM;NM=new Map();for(const id in games){const n=games[id]&&games[id].n;if(n&&!NM.has(n))NM.set(n,id)}return NM};
+const skip=e=>e.closest('a,button,input,select,textarea,label,.seg,#chips');
+function tag(){pend=0;const M=nmap();
+ document.querySelectorAll('.cv[data-g]').forEach(c=>{if(skip(c))return;const id=c.dataset.g;if(!games[id])return;const p=c.parentElement;
+  const t=(p&&!p.classList.contains('ws')&&p.id!='wr-st'&&p.querySelectorAll('.cv[data-g]').length==1)?p:c;if(!skip(t))t.dataset.gl=id});
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+ while(n=w.nextNode()){const id=M.get(n.textContent.trim());if(!id)continue;const e=n.parentElement;if(!e||e.dataset.gl||skip(e)||e.closest('script,style,[data-gl]'))continue;e.dataset.gl=id;e.dataset.gn=1}}
+new MutationObserver(()=>{if(!pend)pend=requestAnimationFrame(tag)}).observe(document.body,{childList:true,subtree:true});tag();
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-gl]');if(!t||skip(e.target))return;
+ e.preventDefault();e.stopPropagation();const id=t.dataset.gl;const w=document.getElementById('wr');if(w&&!w.hidden)wrClose();
+ const yo=document.getElementById('yo');if(yo)yo.hidden=true;location.hash='jogo-'+id},true);
+})();
 for(const x of['i-da','i-db'])$(x).addEventListener('change',()=>{const v1=$('i-da').value,v2=$('i-db').value;if(isD(v1))IA=pd(v1);if(isD(v2))IB=pd(v2);IF='custom';hmY=null;tips.length=0;renderIns()});
 
 const T=$('tip');
